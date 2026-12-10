@@ -482,7 +482,7 @@ function render(){
     d.innerHTML=`<div class="about"><div><h2>About this ${/shoe|high-top|slip-on/i.test(s.rows[1][1])?"shoe":"boot"}</h2><p class="pdesc">${s.desc}</p>
       ${p.bestFor?`<h3>Good for</h3><ul class="tags">${p.bestFor.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</div>
       <div><h3>Why you'll like it</h3><ul class="hl">${s.highlights.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>
-      <details ${innerWidth>860?"open":""}><summary>Full specs</summary><div><table class="sp">${s.rows.map(row).join("")}</table></div></details>
+      <details ${innerWidth>860?"open":""}><summary>Full specs</summary><div><table class="sp">${s.rows.filter(r=>r[1]).map(row).join("")}</table></div></details>
       <details><summary>Safety ratings</summary><div><ul class="badges">${s.badges.map(x=>`<li>${x}</li>`).join("")}</ul></div></details>
       ${feats&&feats.length?`<details><summary>All features</summary><div><ul class="feats">${feats.map(x=>`<li>${x}</li>`).join("")}</ul></div></details>`:""}`;
   } else { d.hidden=true; d.innerHTML=""; }
